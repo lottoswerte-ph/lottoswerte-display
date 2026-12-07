@@ -1,0 +1,4 @@
+Put your 3 logo files here (PNG), named exactly:
+business-logo.png
+pcso-logo.png
+lottomatik-logo.png

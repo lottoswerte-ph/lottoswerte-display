@@ -1,0 +1,29 @@
+name: Update lotto results
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+    - cron: '50 6 * * *'
+    - cron: '0 9 * * *'
+    - cron: '50 9 * * *'
+    - cron: '0 13 * * *'
+    - cron: '50 13 * * *'
+    - cron: '10 16 * * *'
+    - cron: '0 22 * * *'
+    - cron: '0 2 * * *'
+    - cron: '30 4 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: lotto-updater
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python helper.py cloud

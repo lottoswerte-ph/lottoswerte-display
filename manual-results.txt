@@ -1,0 +1,4 @@
+# Type each result here right after it is drawn, one per line, like these two:
+# 2D 2PM = 22 13
+# 3D 5PM = 0 1 6
+# (use 2PM, 5PM or 9PM.  Remove the # in front of a line you type.  This file clears itself every new day.)

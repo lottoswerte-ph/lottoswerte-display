@@ -1,0 +1,2 @@
+# Optional: type a jackpot estimate by hand, one per line, e.g.
+# Ultra Lotto 6/58=250,000,000
