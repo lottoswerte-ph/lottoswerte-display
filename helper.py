@@ -124,6 +124,69 @@ def apply_manual(results, today, state):
         print("   typed by hand:", ", ".join(got))
 
 
+HOME_URL = "https://www.lottopcso.com/"
+LOTTO_LABEL = {"6/58 Ultra Lotto": "Ultra Lotto 6/58", "6/55 Grand Lotto": "Grand Lotto 6/55", "6/49 Super Lotto": "Super Lotto 6/49",
+               "6/45 Mega Lotto": "Mega Lotto 6/45", "6/42 Lotto": "Lotto 6/42"}
+MIN_JACKPOT = {"Ultra Lotto 6/58": 75e6, "Grand Lotto 6/55": 45e6, "Super Lotto 6/49": 25e6, "Mega Lotto 6/45": 15e6, "Lotto 6/42": 10e6}
+DATE_RE = r"([A-Z][a-z]+ \d{1,2}, \d{4})"
+
+
+def iso(label):
+    m = re.match(r"([A-Za-z]+) (\d{1,2}), (\d{4})", label)
+    return "%s-%02d-%02d" % (m.group(3), MONTHS.index(m.group(1).lower()) + 1, int(m.group(2))) if m else ""
+
+
+def money(n):
+    return "{:,.2f}".format(n)
+
+
+def parse_home(html):
+    """lottopcso.com front page: every game's latest result (with date, jackpot, winners) and the jackpot-estimate table."""
+    html = re.sub(r"(?is)<(script|style).*?</\1>", " ", html)
+    text = unescape(re.sub(r"<[^>]+>", "\n", html))
+    items, est = [], {}
+    for lab, game in LOTTO_LABEL.items():
+        m = re.search(re.escape(lab) + r"\s+" + DATE_RE + r"\s+Winning Combination\s+([\d\-]+)\s+Jackpot Prize\s+\W{0,3}([\d,]+(?:\.\d+)?)\s+Jackpot Winner[^\n]*\s+(\d+)", text)
+        if m:
+            nums = m.group(2).split("-")
+            if len(nums) == 6:
+                items.append((game, {"numbers": nums, "prize": m.group(3), "winners": int(m.group(4))}, iso(m.group(1))))
+    for lab, game, n in (("4D Lotto", "4D Lotto", 4), ("6D Lotto", "6D Lotto", 6)):
+        m = re.search(re.escape(lab) + r"\s+" + DATE_RE + r"\s+9:00 PM\s+([\d\-]+)\s+First Prize\s+\W{0,3}([\d,]+(?:\.\d+)?)", text)
+        if m and len(m.group(2).split("-")) == n:
+            items.append((game, {"numbers": m.group(2).split("-"), "prize": m.group(3)}, iso(m.group(1))))
+    for lab, pref, prize, n in (("3D Lotto", "Swertres", "4,500", 3), ("2D Lotto", "2D", "4,000", 2)):
+        m = re.search(r"(?<![\w/])" + lab + r"\s+" + DATE_RE, text)
+        if m:
+            for hr, ap, nums in re.findall(r"(\d{1,2}):00\s*([AP]M)\W*?(\d+(?:-\d+)+)", text[m.end():m.end() + 300]):
+                if len(nums.split("-")) == n:
+                    items.append(("%s %d%s" % (pref, int(hr), ap), {"numbers": nums.split("-"), "prize": prize}, iso(m.group(1))))
+    k = text.find("Major Games Jackpot Prize")
+    if k >= 0:
+        for lab, game in LOTTO_LABEL.items():
+            m = re.search(re.escape(lab) + r"\s+\W{0,3}([\d,]+(?:\.\d+)?)\s*(Million|Billion)?\s+" + DATE_RE, text[k:k + 2500])
+            if m:
+                v = float(m.group(1).replace(",", "")) * (1e6 if m.group(2) == "Million" else 1e9 if m.group(2) == "Billion" else 1)
+                est[game] = (v, iso(m.group(3)))
+    return items, est
+
+
+def build_estimates(latest, table, last):
+    """Best guess of each game's NEXT jackpot: official estimate if newer than the last draw, else rollover or reset."""
+    out = {}
+    for g, floor in MIN_JACKPOT.items():
+        rec = latest.get(g)
+        if g in table and (not rec or table[g][1] > rec.get("date", "")):
+            out[g] = money(table[g][0])
+        elif rec and rec.get("winners") is not None and rec["winners"] > 0:
+            out[g] = money(floor)          # someone won: back to the starting jackpot
+        elif rec:
+            out[g] = rec["prize"]          # nobody won: it only goes up from here
+        elif g in last:
+            out[g] = last[g]
+    return out
+
+
 def load(path, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -262,6 +325,17 @@ def update():
         print(now.strftime("%H:%M"), "OK - found:", ", ".join(got) or "nothing yet")
     except Exception as ex:
         print(now.strftime("%H:%M"), "Could not read results page:", ex)
+    home_items, home_est = [], {}
+    try:
+        home_items, home_est = parse_home(fetch(HOME_URL))
+        for g, rec, d in home_items:
+            if d == today:
+                if g in results and results[g].get("numbers") != rec["numbers"]:
+                    print("   CHECK: sources disagree on", g)
+                results[g] = dict(results.get(g, {}), **rec)
+        print("   lottopcso front page:", ", ".join(g for g, r, d in home_items if d == today) or "nothing new today")
+    except Exception as ex:
+        print("   lottopcso front page: cannot reach (%s)" % str(ex)[:70])
     for url, pref, prize, cnt in LP_PAGES:   # live sources for 2D and 3D (first one that answers wins)
         kind = "swertres" if pref == "Swertres" else "ez2"
         for name, get in (("lottopcso", lambda: parse_lp(fetch(url), now, pref, prize, cnt)),
@@ -283,6 +357,8 @@ def update():
                 latest[g] = dict(r, date=date)
 
     absorb(state["prev"].get("results", {}), state["prev"].get("date", ""))
+    for g, rec, d in home_items:
+        absorb({g: rec}, d)
     absorb(results, today)
     for g, r in results.items():
         if g in SCHEDULE:
@@ -304,6 +380,7 @@ def update():
     state["seeded"], state["last"], state["latest"] = today, last, latest
     save_json("state.json", state)
     est = dict(last)
+    est.update(build_estimates(latest, home_est, last))
     est.update(overrides())
     ads, intro, glogos, logo, sched = media(wd)
     data = {"ads": ads, "intro": intro, "sched": sched, "prev": state["prev"], "latest": latest, "glogos": glogos, "logo": logo, "date": today, "label": now.strftime("%A, %B %d, %Y").upper(),
