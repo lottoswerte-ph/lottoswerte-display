@@ -108,10 +108,10 @@ function build(){
  if(lg.length)s.push({ms:LONG,h:`<div class="body">${title('',maxD)}<div class="games ${lg.length>2?'p3':'p2'}">`+lg.map(g=>{const x=LT[g];
   return `<div class="panel"><div class="lg">${img(KEY[g])}</div><div class="wbox"><div class="tab">WINNING NUMBERS</div>${grid(x.numbers,6,6)}<span class="pill">IN ANY ORDER</span></div>
   <div class="jr"><span class="pill j">JACKPOT PRIZE</span><div class="amt">${x.prize?'PHP '+money(x.prize):''}</div></div></div>`}).join('')+`</div></div>`});
- const slot=(key,h)=>{const x=LT[key+' '+h];return x?{x,tag:x.date===D.date?'TODAY':shortD(x.date),td:x.date===D.date}:{x:null,tag:''}};
+ const slot=(key,h)=>{const x=LT[key+' '+h],n9=LT[key+' 9PM'],done=!!n9&&n9.date===D.date;return x?{x,tag:(x.date===D.date&&!done)?'TODAY':shortD(x.date),td:x.date===D.date&&!done}:{x:null,tag:''}};
  const row=(key,h,n)=>{const o=slot(key,h);return `<div class="row"><em><b>${h.replace('PM',' PM')}</b>${o.tag?`<small class="${o.td?'td':''}">${o.tag}</small>`:''}</em><div class="bgrid" style="--cols:${n}">${balls(o.x&&o.x.numbers,n)}</div></div>`};
  const dg=(lg2,key,n)=>`<div class="panel dp"><div class="lg">${img(lg2)}</div><div class="wbox">${['2PM','5PM','9PM'].map(h=>row(key,h,n)).join('')}<span class="pill">IN EXACT ORDER</span></div></div>`;
- const exg=()=>{const c=['4D Lotto','6D Lotto'].filter(g=>LT[g]).sort((a,b)=>LT[b].date.localeCompare(LT[a].date))[0];if(!c)return'';const x=LT[c],four=c[0]==='4',n=four?4:6,td=x.date===D.date;
+ const exg=()=>{const c=['4D Lotto','6D Lotto'].filter(g=>LT[g]).sort((a,b)=>LT[b].date.localeCompare(LT[a].date))[0];if(!c)return'';const x=LT[c],four=c[0]==='4',n=four?4:6,td=false;
   return `<div class="panel dp xp" style="--b:${four?'6vw':'4.3vw'}"><div class="lg">${img(KEY[c])}</div><div class="wbox"><div class="tab">WINNING NUMBERS<small class="${td?'td':''}">${td?'TODAY':longD(x.date)}</small></div><div class="bgrid" style="--cols:${n}">${balls(x.numbers,n)}</div><span class="pill">IN EXACT ORDER</span></div></div>`};
  s.push({ms:LONG,h:`<div class="body">${title('LATEST DRAW RESULTS')}<div class="three">${dg('2d','2D',2)}${dg('3d','Swertres',3)}${exg()}</div></div>`});
  if(D.sched)s.push({full:1,white:1,ms:LONG,h:`<img class="fi" data-sched="${D.sched}" src="${D.sched}">`});
