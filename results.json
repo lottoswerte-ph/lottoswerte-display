@@ -175,11 +175,11 @@
   },
   "2D 5PM": {
    "numbers": [
-    "5",
-    "29"
+    "24",
+    "24"
    ],
    "prize": "4,000",
-   "date": "2026-12-08"
+   "date": "2026-12-09"
   },
   "2D 9PM": {
    "numbers": [
@@ -277,7 +277,7 @@
  },
  "date": "2026-12-09",
  "label": "WEDNESDAY, DECEMBER 09, 2026",
- "updated": "15:46:45",
+ "updated": "17:06:44",
  "today": [
   "Grand Lotto 6/55",
   "Mega Lotto 6/45",
@@ -313,6 +313,13 @@
     "4"
    ],
    "prize": "4,500"
+  },
+  "2D 5PM": {
+   "numbers": [
+    "24",
+    "24"
+   ],
+   "prize": "4,000"
   }
  },
  "estimates": {
