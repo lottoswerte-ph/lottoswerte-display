@@ -247,12 +247,12 @@
   },
   "Swertres 7PM": {
    "numbers": [
-    "2",
-    "8",
-    "0"
+    "4",
+    "9",
+    "4"
    ],
    "prize": "4,500",
-   "date": "2026-12-09"
+   "date": "2026-12-10"
   }
  },
  "glogos": {},
@@ -263,7 +263,7 @@
  },
  "date": "2026-12-10",
  "label": "THURSDAY, DECEMBER 10, 2026",
- "updated": "17:12:35",
+ "updated": "19:45:08",
  "today": [
   "Super Lotto 6/49",
   "Lotto 6/42",
@@ -311,6 +311,14 @@
    "numbers": [
     "1",
     "5",
+    "4"
+   ],
+   "prize": "4,500"
+  },
+  "Swertres 7PM": {
+   "numbers": [
+    "4",
+    "9",
     "4"
    ],
    "prize": "4,500"
