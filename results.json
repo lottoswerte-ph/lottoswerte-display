@@ -10,88 +10,90 @@
   "tv%20display/08.jpg"
  ],
  "intro": "tv%20display/cover/LottoSwerte%20Facebook%20Cover.png",
- "sched": "tv%20display/Today%27s%20Draw/Thursday.png",
+ "sched": "tv%20display/Today%27s%20Draw/Friday.png",
  "prev": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "today": [
-   "Grand Lotto 6/55",
-   "Mega Lotto 6/45",
-   "4D Lotto"
+   "Super Lotto 6/49",
+   "Lotto 6/42",
+   "6D Lotto"
   ],
   "results": {
-   "Grand Lotto 6/55": {
+   "Super Lotto 6/49": {
     "numbers": [
-     "07",
-     "48",
-     "24",
-     "23",
+     "42",
+     "03",
+     "45",
+     "43",
+     "30",
+     "05"
+    ],
+    "prize": "183,196,358.39"
+   },
+   "Lotto 6/42": {
+    "numbers": [
      "18",
-     "35"
+     "04",
+     "35",
+     "03",
+     "30",
+     "34"
     ],
-    "prize": "45,640,327.03"
+    "prize": "34,045,576.72"
    },
-   "Mega Lotto 6/45": {
+   "6D Lotto": {
     "numbers": [
-     "38",
-     "02",
-     "29",
-     "23",
-     "32",
-     "28"
-    ],
-    "prize": "20,561,584.56"
-   },
-   "4D Lotto": {
-    "numbers": [
-     "4",
+     "1",
+     "5",
+     "1",
      "7",
-     "8",
-     "0"
+     "7",
+     "8"
     ],
-    "prize": "25,881.00"
+    "prize": "1,769,590.00"
    },
    "Swertres 2PM": {
     "numbers": [
      "7",
-     "9",
-     "7"
+     "6",
+     "3"
     ],
     "prize": "4,500.00"
    },
    "Swertres 5PM": {
     "numbers": [
-     "2",
-     "7",
-     "5"
+     "1",
+     "5",
+     "4"
     ],
     "prize": "4,500.00"
    },
    "Swertres 9PM": {
     "numbers": [
-     "8",
-     "2",
-     "4"
+     "3",
+     "4",
+     "9"
     ],
     "prize": "4,500.00"
    },
    "2D 2PM": {
     "numbers": [
-     "22",
-     "30"
+     "30",
+     "28"
     ],
     "prize": "4,000.00"
    },
    "2D 5PM": {
     "numbers": [
-     "24",
-     "24"
+     "23",
+     "29"
     ],
     "prize": "4,000.00"
    },
    "2D 9PM": {
     "numbers": [
-     "04",
-     "10"
+     "17",
+     "07"
     ],
     "prize": "4,000.00"
    }
@@ -261,119 +263,22 @@
   "lottomatik": "logos/lottomatik-logo.png",
   "pcso": "logos/pcso-logo.png"
  },
- "date": "2026-12-10",
- "label": "THURSDAY, DECEMBER 10, 2026",
- "updated": "22:55:28",
+ "date": "2026-12-11",
+ "label": "FRIDAY, DECEMBER 11, 2026",
+ "updated": "01:48:42",
  "today": [
-  "Super Lotto 6/49",
-  "Lotto 6/42",
-  "6D Lotto"
+  "Ultra Lotto 6/58",
+  "Mega Lotto 6/45",
+  "4D Lotto"
  ],
  "next": {
-  "day": "FRIDAY",
+  "day": "SATURDAY",
   "games": [
-   "Ultra Lotto 6/58",
-   "Mega Lotto 6/45"
+   "Grand Lotto 6/55",
+   "Lotto 6/42"
   ]
  },
- "results": {
-  "Swertres 2PM": {
-   "numbers": [
-    "7",
-    "6",
-    "3"
-   ],
-   "prize": "4,500"
-  },
-  "2D 2PM": {
-   "numbers": [
-    "30",
-    "28"
-   ],
-   "prize": "4,000"
-  },
-  "Swertres 3PM": {
-   "numbers": [
-    "7",
-    "2",
-    "3"
-   ],
-   "prize": "4,500"
-  },
-  "2D 5PM": {
-   "numbers": [
-    "23",
-    "29"
-   ],
-   "prize": "4,000"
-  },
-  "Swertres 5PM": {
-   "numbers": [
-    "1",
-    "5",
-    "4"
-   ],
-   "prize": "4,500"
-  },
-  "Swertres 7PM": {
-   "numbers": [
-    "4",
-    "9",
-    "4"
-   ],
-   "prize": "4,500"
-  },
-  "Super Lotto 6/49": {
-   "numbers": [
-    "42",
-    "03",
-    "45",
-    "43",
-    "30",
-    "05"
-   ],
-   "prize": "183,196,358.39",
-   "winners": 1
-  },
-  "Lotto 6/42": {
-   "numbers": [
-    "18",
-    "04",
-    "35",
-    "03",
-    "30",
-    "34"
-   ],
-   "prize": "34,045,576.72",
-   "winners": 0
-  },
-  "6D Lotto": {
-   "numbers": [
-    "1",
-    "5",
-    "1",
-    "7",
-    "7",
-    "8"
-   ],
-   "prize": "1,769,590.00"
-  },
-  "Swertres 9PM": {
-   "numbers": [
-    "3",
-    "4",
-    "9"
-   ],
-   "prize": "4,500"
-  },
-  "2D 9PM": {
-   "numbers": [
-    "17",
-    "07"
-   ],
-   "prize": "4,000"
-  }
- },
+ "results": {},
  "estimates": {
   "Ultra Lotto 6/58": "678,166,091.70",
   "Super Lotto 6/49": "25,000,000.00",
