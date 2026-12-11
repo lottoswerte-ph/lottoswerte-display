@@ -250,11 +250,11 @@
   "Swertres 7PM": {
    "numbers": [
     "4",
-    "9",
-    "4"
+    "5",
+    "9"
    ],
    "prize": "4,500",
-   "date": "2026-12-10"
+   "date": "2026-12-11"
   }
  },
  "glogos": {},
@@ -265,7 +265,7 @@
  },
  "date": "2026-12-11",
  "label": "FRIDAY, DECEMBER 11, 2026",
- "updated": "17:10:52",
+ "updated": "19:34:43",
  "today": [
   "Ultra Lotto 6/58",
   "Mega Lotto 6/45",
@@ -314,6 +314,14 @@
     "6",
     "4",
     "0"
+   ],
+   "prize": "4,500"
+  },
+  "Swertres 7PM": {
+   "numbers": [
+    "4",
+    "5",
+    "9"
    ],
    "prize": "4,500"
   }
