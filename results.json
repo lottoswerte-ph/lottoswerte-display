@@ -137,12 +137,12 @@
   },
   "Swertres 5PM": {
    "numbers": [
-    "1",
-    "5",
-    "4"
+    "6",
+    "4",
+    "0"
    ],
-   "prize": "4,500.00",
-   "date": "2026-12-10"
+   "prize": "4,500",
+   "date": "2026-12-11"
   },
   "Swertres 9PM": {
    "numbers": [
@@ -265,7 +265,7 @@
  },
  "date": "2026-12-11",
  "label": "FRIDAY, DECEMBER 11, 2026",
- "updated": "17:07:44",
+ "updated": "17:10:52",
  "today": [
   "Ultra Lotto 6/58",
   "Mega Lotto 6/45",
@@ -308,6 +308,14 @@
     "17"
    ],
    "prize": "4,000"
+  },
+  "Swertres 5PM": {
+   "numbers": [
+    "6",
+    "4",
+    "0"
+   ],
+   "prize": "4,500"
   }
  },
  "estimates": {
