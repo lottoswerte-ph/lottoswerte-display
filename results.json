@@ -153,11 +153,11 @@
   },
   "2D 2PM": {
    "numbers": [
-    "25",
-    "11"
+    "27",
+    "07"
    ],
    "prize": "4,000",
-   "date": "2026-12-11"
+   "date": "2026-12-12"
   },
   "2D 5PM": {
    "numbers": [
@@ -263,7 +263,7 @@
  },
  "date": "2026-12-12",
  "label": "SATURDAY, DECEMBER 12, 2026",
- "updated": "07:23:06",
+ "updated": "14:06:36",
  "today": [
   "Grand Lotto 6/55",
   "Lotto 6/42",
@@ -276,7 +276,15 @@
    "Super Lotto 6/49"
   ]
  },
- "results": {},
+ "results": {
+  "2D 2PM": {
+   "numbers": [
+    "27",
+    "07"
+   ],
+   "prize": "4,000"
+  }
+ },
  "estimates": {
   "Ultra Lotto 6/58": "695,787,067.71",
   "Super Lotto 6/49": "25,000,000.00",
