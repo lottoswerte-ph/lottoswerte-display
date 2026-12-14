@@ -237,12 +237,12 @@
   },
   "Swertres 7PM": {
    "numbers": [
-    "1",
-    "4",
-    "8"
+    "8",
+    "2",
+    "2"
    ],
    "prize": "4,500",
-   "date": "2026-12-13"
+   "date": "2026-12-14"
   }
  },
  "glogos": {},
@@ -253,7 +253,7 @@
  },
  "date": "2026-12-14",
  "label": "MONDAY, DECEMBER 14, 2026",
- "updated": "17:38:34",
+ "updated": "19:56:39",
  "today": [
   "Grand Lotto 6/55",
   "Mega Lotto 6/45",
@@ -305,6 +305,14 @@
     "12"
    ],
    "prize": "4,000"
+  },
+  "Swertres 7PM": {
+   "numbers": [
+    "8",
+    "2",
+    "2"
+   ],
+   "prize": "4,500"
   }
  },
  "estimates": {
