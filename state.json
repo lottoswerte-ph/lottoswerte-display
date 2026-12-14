@@ -1,82 +1,15 @@
 {
- "manual_day": "2026-12-14",
+ "manual_day": "2026-12-15",
  "prev": {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "today": [
-   "Ultra Lotto 6/58",
-   "Super Lotto 6/49"
+   "Grand Lotto 6/55",
+   "Mega Lotto 6/45",
+   "4D Lotto"
   ],
-  "results": {
-   "Ultra Lotto 6/58": {
-    "numbers": [
-     "52",
-     "31",
-     "28",
-     "48",
-     "47",
-     "20"
-    ],
-    "prize": "713,194,552.89"
-   },
-   "Super Lotto 6/49": {
-    "numbers": [
-     "33",
-     "12",
-     "29",
-     "45",
-     "39",
-     "21"
-    ],
-    "prize": "25,000,000.00"
-   },
-   "Swertres 2PM": {
-    "numbers": [
-     "7",
-     "9",
-     "0"
-    ],
-    "prize": "4,500.00"
-   },
-   "Swertres 5PM": {
-    "numbers": [
-     "4",
-     "0",
-     "1"
-    ],
-    "prize": "4,500.00"
-   },
-   "Swertres 9PM": {
-    "numbers": [
-     "2",
-     "2",
-     "7"
-    ],
-    "prize": "4,500.00"
-   },
-   "2D 2PM": {
-    "numbers": [
-     "10",
-     "12"
-    ],
-    "prize": "4,000.00"
-   },
-   "2D 5PM": {
-    "numbers": [
-     "01",
-     "31"
-    ],
-    "prize": "4,000.00"
-   },
-   "2D 9PM": {
-    "numbers": [
-     "03",
-     "07"
-    ],
-    "prize": "4,000.00"
-   }
-  }
+  "results": {}
  },
- "seeded": "2026-12-14",
+ "seeded": "2026-12-15",
  "last": {
   "Ultra Lotto 6/58": "713,194,552.89",
   "Super Lotto 6/49": "25,000,000.00",
@@ -97,6 +30,7 @@
     "20"
    ],
    "prize": "713,194,552.89",
+   "winners": 0,
    "date": "2026-12-13"
   },
   "Super Lotto 6/49": {
@@ -109,6 +43,7 @@
     "21"
    ],
    "prize": "25,000,000.00",
+   "winners": 0,
    "date": "2026-12-13"
   },
   "Swertres 2PM": {
