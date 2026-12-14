@@ -9,10 +9,16 @@ on:
         description: 'Hidden test post (only page admins see it): yes or no'
         default: 'yes'
   schedule:
-    - cron: '30 23 * * *'
-    - cron: '0 8 * * *'
-    - cron: '5,15,25,35,45,55 14 * * *'
-    - cron: '5,15,25 15 * * *'
+    # Today's Draw (8:07, 8:47, 9:23 AM Manila; backups only post if not yet posted)
+    - cron: '7,47 0 * * *'
+    - cron: '23 1 * * *'
+    # Jackpot (2:23, 2:53, 3:41 PM Manila)
+    - cron: '23,53 6 * * *'
+    - cron: '41 7 * * *'
+    # Results (9:37 PM to 11:37 PM Manila, every 10 minutes until all results are in)
+    - cron: '37,47,57 13 * * *'
+    - cron: '7,17,27,37,47,57 14 * * *'
+    - cron: '7,17,27,37 15 * * *'
 permissions:
   contents: write
 concurrency:

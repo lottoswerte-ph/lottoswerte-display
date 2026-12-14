@@ -29,20 +29,23 @@ def pick_mode(now):
     if h >= 21: return "results"
     return None
 
-def results_ready(D):
+def results_ready(D, wait_extra=True):
+    """All lotto games + 2D/3D 9 PM must be in. 4D/6D are waited for only until about 11 PM."""
     date, L, today = D["date"], D.get("latest", {}), D.get("today", [])
+    def got(g): return bool(L.get(g) and L[g].get("date") == date)
     for g in today:
-        if not (L.get(g) and L[g].get("date") == date): return False
-    for k in ("2D 9PM", "Swertres 9PM"):
-        if not (L.get(k) and L[k].get("date") == date): return False
-    return True
+        if g in ("4D Lotto", "6D Lotto") and not wait_extra: continue
+        if not got(g): return False
+    return got("2D 9PM") and got("Swertres 9PM")
 
 def caption(mode, D):
     pretty = datetime.date.fromisoformat(D["date"]).strftime("%B %d, %Y").replace(" 0", " ")
     wd = datetime.date.fromisoformat(D["date"]).strftime("%A").upper()
     if mode == "results":
+        late = [g for g in ("4D Lotto", "6D Lotto") if g in D.get("today", []) and not (D["latest"].get(g) and D["latest"][g].get("date") == D["date"])]
+        note = ("\n\nThe " + late[0] + " result is not on this poster yet. Please check PCSO for it." if late else "")
         return ("📢 LOTTO RESULTS — " + pretty.upper() + "\n\n"
-                "Here are the winning numbers from today's PCSO draws.\n\n"
+                "Here are the winning numbers from today's PCSO draws." + note + "\n\n"
                 "Results are released by PCSO on its official live draw. Always verify with PCSO (www.pcso.gov.ph) before claiming.\n\n"
                 + NOTICE + " No bets taken.\n\n#LottoSwerte #LottoResults #PCSO #Lotto #Swertres #2DLotto")
     t = D.get("today", [])
@@ -130,7 +133,8 @@ def main():
     if not forced:
         if D["date"] != today: print("results.json is not for today yet (%s). Waiting." % D["date"]); return
         if state.get(mode) == today: print(mode, "already posted today."); return
-        if mode == "results" and not results_ready(D): print("Results not complete yet. Will retry."); return
+        if mode == "results" and not results_ready(D, wait_extra=(now.hour * 60 + now.minute) < 23 * 60 + 7):
+            print("Results not complete yet. Will retry."); return
     out = os.path.join(HERE, "poster-%s.png" % mode)
     make_poster(mode, D, out)
     msg = caption(mode, D)
