@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>LottoSwerte poster</title>
+<style>
+@font-face{font-family:Montserrat;src:url(assets/fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Montserrat;src:url(assets/fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Montserrat;src:url(assets/fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Montserrat;src:url(assets/fonts/montserrat-latin-800-italic.woff2);font-weight:800;font-style:italic}
+@font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0a2a7a;font-family:Montserrat,Arial,sans-serif;font-weight:700;color:#fff}
+#bg{position:absolute;inset:0;background:url(assets/bg.jpg) center/cover}#decor{position:absolute;inset:0}
+.cw{position:absolute;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.45))}.cp{width:100%;height:100%;background:linear-gradient(105deg,#fff8c0,#ffd23a 28%,#d98f00 52%,#ffe680 76%,#b87a00)}
+#c{position:absolute;left:0;top:0;width:1080px;transform-origin:top center;display:flex;flex-direction:column;align-items:center}
+.head{position:relative;width:1080px;height:150px}.hl{position:absolute;left:0;top:0;width:470px;height:150px;background:url(assets/header.png) left top/100% 100% no-repeat;display:flex;align-items:center;gap:14px;padding:0 0 14px 24px}
+.hl img{height:100px}.ring{aspect-ratio:1;border-radius:50%;background:#fff;padding:4px;display:grid;place-items:center;box-shadow:0 6px 10px rgba(0,0,0,.45)}.ring img{width:100%;height:100%;object-fit:contain;border-radius:50%}.hp{position:absolute;left:540px;top:8px;height:134px;transform:translateX(-50%);padding:4px}.ht b{display:block;font-size:50px;font-weight:900;color:#d40f0f;line-height:1}.ht i{display:block;font-style:normal;color:#0b3fb0;font-weight:900;font-size:16px;margin-top:4px}
+.hr{position:absolute;right:34px;top:26px;text-align:right}.hr b{display:block;font-size:31px;font-weight:800;font-style:italic;text-shadow:0 3px 6px rgba(0,0,0,.6)}.hr i{display:block;font-style:normal;font-size:19px;opacity:.92}
+.bn{position:relative;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}.bn img{width:100%;display:block}.bn svg{position:absolute;inset:0;width:100%;height:100%}
+.ball{width:var(--b,90px);height:var(--b,90px);flex:none;display:grid;place-items:center;background:url(assets/ball-gold.png) center/100% 100% no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.ball i{font-style:normal;font-weight:900;color:#111;font-size:calc(var(--b,90px)*.33);letter-spacing:-.02em}
+.panel{border-radius:24px;padding:12px 14px;background:linear-gradient(#ff4a3c,#d90c0c 50%,#9a0000);border:5px solid #ffd800;box-shadow:inset 0 4px 6px rgba(255,255,255,.45),inset 0 -5px 8px rgba(0,0,0,.35),0 8px 20px rgba(0,0,0,.55);text-align:center}
+.g{width:1000px;margin-bottom:9px}.g .top{display:flex;gap:14px;align-items:center}.g .lg{width:270px;height:140px;display:flex;align-items:center;justify-content:center}.g .lg img{height:136px;width:auto;max-width:100%;object-fit:contain}.lg img{max-height:100%;max-width:96%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.wbox{flex:1;border-radius:14px;background:linear-gradient(#fff,#d8e4ff);display:flex;flex-direction:column;align-items:center;padding:0 10px 12px;gap:8px;box-shadow:inset 0 -4px 6px rgba(0,40,140,.25)}
+.tab{background:linear-gradient(#ff4a3c,#b00000);padding:3px 30px;border-radius:0 0 12px 12px;font-size:17px;font-weight:900}
+.row6{display:flex;gap:9px}.jr{margin-top:6px;border-radius:12px;padding:6px 10px;background:linear-gradient(#e82020,#a00000);border:2px solid #ff9a9a;display:flex;align-items:center;justify-content:center;gap:18px}
+.pill.sm{font-size:14px;padding:3px 16px;border-width:2px}.pill{background:linear-gradient(#3d7bff,#082a94);border:2px solid #8fb3ff;border-radius:22px;padding:5px 22px;font-size:20px;font-weight:900;box-shadow:inset 0 3px 4px rgba(255,255,255,.45)}
+.amt{font-size:44px;font-weight:900;background:linear-gradient(#ffffa0,#ffd400 55%,#ff9a00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #7a0000)}
+.dig{display:flex;gap:14px;justify-content:center;width:1000px;margin-top:4px}.dig .panel{flex:1;display:flex;flex-direction:column}.dig .panel .wbox{flex:1;justify-content:center}.dig .panel:nth-child(2){flex:1.2}.dig .panel.xp{flex:1.75}.dig.two .ball{--b:78px}.dig.two .r em{width:96px;height:78px;font-size:26px}.dig.two .lg{height:80px}.dig .lg{height:84px;margin-bottom:8px}.dig .lg img{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 3px 3px rgba(0,0,0,.45))}.dig.two .lg{height:84px}.dig .wbox{padding:10px 8px 12px;gap:7px}
+.r{display:flex;align-items:center;gap:8px}.r em{font-style:normal;background:linear-gradient(#ff4a3c,#b00000);border-radius:9px;width:78px;height:62px;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:inset 0 3px 4px rgba(255,255,255,.4)}
+.dig .ball{--b:58px}.dig:not(.two) .r em{width:58px;font-size:18px}.dig .r{gap:6px}.dig .row6{gap:6px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:92px;background:linear-gradient(#f02a2a,#b00000 60%,#800000);border-top:5px solid #ffd800;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:15px;line-height:1.35}
+.foot b{font-size:19px;font-weight:900}.fc{text-align:center;font-size:13.5px;line-height:1.4;font-weight:700}.fc b{font-size:16px}.foot img{height:50px}
+.sec{background:linear-gradient(#ff4a3c,#b00000);border:4px solid #fff;border-radius:30px;font-size:30px;font-weight:900;padding:6px 44px;margin:14px 0 10px;box-shadow:0 6px 10px rgba(0,0,0,.45),inset 0 3px 4px rgba(255,255,255,.4)}
+.cards{display:flex;gap:14px;width:1000px;justify-content:center}.card{flex:1;background:linear-gradient(#fff,#d6e2ff);border-radius:22px;border:5px solid #ffd800;box-shadow:0 8px 16px rgba(0,0,0,.5),inset 0 -5px 8px rgba(0,40,140,.2);padding:14px 10px;text-align:center;color:#0b2f8f;display:flex;flex-direction:column;align-items:center;gap:8px}
+.card .lg{height:120px;width:100%}.card>div:last-child{white-space:nowrap}.mid{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:6px 0 16px}.mid .sec,.mid .cta{margin:0}.chip{display:inline-block;background:linear-gradient(#ff4a3c,#b00000);color:#fff;border-radius:12px;padding:5px 12px;font-size:22px;white-space:nowrap;font-weight:900;margin:2px;box-shadow:inset 0 2px 3px rgba(255,255,255,.4)}
+.card small{display:block;font-size:16px;font-weight:800;color:#b00000;letter-spacing:.5px}.card .est{font-size:31px;font-weight:900;color:#c40000;line-height:1.1}
+.cta{width:1000px;margin-top:16px;border-radius:26px;border:5px solid #fff;background:linear-gradient(#ff4a3c,#b00000);padding:12px 20px;text-align:center;box-shadow:0 8px 16px rgba(0,0,0,.5),inset 0 4px 6px rgba(255,255,255,.4)}
+.cta b{display:block;font-size:40px;font-weight:900;color:#fbff00;text-shadow:3px 4px 0 #4a0000}.cta span{font-size:22px;font-weight:800}
+.tag{font-size:30px;margin:10px 0}.tag b{color:#fbff00;font-style:italic;font-weight:900;text-shadow:2px 3px 0 #4a0000}
+.pillbox{position:relative;width:430px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}.pillbox img{width:100%;display:block}.pillbox svg{position:absolute;inset:0;width:100%;height:100%}
+.big{height:300px;display:flex;align-items:center}.big img{max-height:300px;max-width:700px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+</style></head><body>
+<div id="bg"></div><div id="decor"></div><div id="c"></div>
+<div class="foot"><div><b>FOLLOW LottoSwerte!</b><br>Accurate results after every draw</div><div class="fc"><b>Source: PCSO — www.pcso.gov.ph</b><br>Official results released by PCSO via live draw. For information only.<br>Independent page, not affiliated with PCSO. No bets taken. Play responsibly. 18+</div><img src="assets/badge18.png"></div>
+<script>
+const KEY={'Ultra Lotto 6/58':'ultra','Grand Lotto 6/55':'grand','Super Lotto 6/49':'super','Mega Lotto 6/45':'mega','Lotto 6/42':'lotto642','6D Lotto':'6d','4D Lotto':'4d'};
+const ORDER=['Lotto 6/42','Mega Lotto 6/45','Super Lotto 6/49','Grand Lotto 6/55','Ultra Lotto 6/58'];
+const Y='#fbff00',SH='#4a0000';let UID=0;
+const num=v=>parseFloat(String(v||'0').replace(/,/g,''))||0,money=v=>num(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const img=n=>`<img src="assets/trim/${n}.png">`;
+const balls=(a,n,b)=>Array.from({length:n},(_,k)=>`<div class="ball"${b?` style="--b:${b}px"`:''}><i>${a&&a[k]!==undefined?a[k]:'–'}</i></div>`).join('');
+const CV=document.createElement('canvas').getContext('2d');
+function fit(t,cap,w,fam){const A=fam==='Anton',r=A?.73:.70;let fs=cap/r;CV.font=(A?'':'900 ')+fs+'px '+fam;const wd=CV.measureText(t).width+t.length*.02*fs,mx=w*.97;return wd>mx?fs*mx/wd:fs}
+function arc(t,cx,w,mid,sag,cap,fill,sh,so,fam){fam=fam||'Anton';const id='ap'+(UID++),fs=fit(t,cap,w,fam),ye=mid+sag,ct=mid-sag,d=`M ${cx-w/2} ${ye} Q ${cx} ${ct} ${cx+w/2} ${ye}`,wt=fam==='Anton'?400:900;
+ const x=(f,tr)=>`<text font-family="${fam}" font-weight="${wt}" font-size="${fs}" letter-spacing="${fs*.02}" fill="${f}" text-anchor="middle"${tr?` transform="translate(${tr})"`:''}><textPath href="#${id}" startOffset="50%">${t}</textPath></text>`;
+ return `<path id="${id}" d="${d}" fill="none"/>${x(sh,so)}${x(fill)}`}
+const bn=(file,W,H,inner,w)=>`<div class="bn" style="width:${w}px;aspect-ratio:${W}/${H}"><img src="assets/${file}.png"><svg viewBox="0 0 ${W} ${H}">${inner}</svg></div>`;
+const dlabel=d=>{const[y,m,dd]=d.split('-').map(Number),t=new Date(Date.UTC(y,m-1,dd)),o={timeZone:'UTC'};return t.toLocaleDateString('en-US',{...o,month:'long',day:'numeric',year:'numeric'}).toUpperCase()+' ('+t.toLocaleDateString('en-US',{...o,weekday:'long'}).toUpperCase()+')'};
+const head=()=>`<div class="head"><div class="hl"><img src="assets/lottoswerte-circle.png"><div class="ht"><b>LOTTO</b><i>BAWAT DRAW,<br>HATID AY BALITA!</i></div></div><div class="ring hp"><img src="assets/trim/pcso.png"></div><div class="hr"><b>Swerte Mo, Abangan Mo!</b><i>Bawat draw, bagong pag-asa!</i></div></div>`;
+const title=(t,rib,w)=>bn('banner-title',884,244,arc(t,443,754,144,22,80,Y,SH,'5,6')+arc(rib,438.5,554,215,11,28,'#0e2a9c','rgba(255,255,255,.4)','1,1'),w||520);
+function finish(h){const c=document.getElementById('c');c.innerHTML=h;c.style.minHeight=c.querySelector('.mid')?(1350-92-10)+'px':'';const H=c.scrollHeight,avail=1350-92-10;c.style.transform=H>avail?`scale(${avail/H})`:'';
+ Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>{const rs=[...document.querySelectorAll('.hl,.hp,.hr,.bn,.panel,.card,.sec,.cta,.big img,.tag,.pillbox,.foot')].map(e=>e.getBoundingClientRect());let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647,G='linear-gradient(105deg,#fff8c0,#ffd23a 28%,#d98f00 52%,#ffe680 76%,#b87a00)',W='linear-gradient(105deg,#fff,#cfe0ff 50%,#fff)',RD='linear-gradient(105deg,#ff9a90,#e01010 55%,#ff5040)',cols=[RD,G,RD,W,G,RD,G,RD];let o='',n=0;
+ for(let row=0;row<24;row++)for(let col=0;col<14;col++){const w=22+R()*20,x=col*80+R()*60,y=row*52+R()*36,cx=x+w/2,cy=y+w*.275,rad=w*.62+10;if(cy<150||cy>1260)continue;if(rs.some(q=>cx>q.left-rad&&cx<q.right+rad&&cy>q.top-rad&&cy<q.bottom+rad))continue;o+=`<div class="cw" style="left:${x}px;top:${y}px;width:${w}px;height:${w*.55}px;transform:rotate(${R()*360}deg)"><div class="cp" style="background:${cols[n++%cols.length]}"></div></div>`}document.getElementById('decor').innerHTML=o})}
+function render(D,mode){UID=0;return (mode==='today'?rToday:mode==='jackpot'?rJackpot:rResults)(D)}
+function rResults(D){const LT=D.latest,date=D.date,lg=ORDER.filter(g=>LT[g]&&LT[g].date===date),n=lg.length,b=n>2?84:100;
+ let h=head()+title('LOTTO RESULTS',dlabel(date))+`<div style="height:8px"></div>`;
+ for(const g of lg){const x=LT[g];h+=`<div class="panel g"><div class="top"><div class="lg">${img(KEY[g])}</div><div class="wbox"><div class="tab">WINNING NUMBERS</div><div class="row6">${balls(x.numbers,6,b)}</div><div class="pill sm">IN ANY ORDER</div></div></div><div class="jr"><span class="pill">JACKPOT PRIZE</span><div class="amt">PHP ${money(x.prize)}</div></div></div>`}
+ const row=(k,t)=>{const x=LT[k+' '+t+'PM'];return `<div class="r"><em>${t} PM</em><div class="row6" style="gap:7px">${balls(x&&x.date===date?x.numbers:null,k==='2D'?2:3)}</div></div>`};
+ const dg=(l,k)=>`<div class="panel"><div class="lg">${img(l)}</div><div class="wbox">${[2,5,9].map(t=>row(k,t)).join('')}<div class="pill sm">IN EXACT ORDER</div></div></div>`;
+ const ex=['4D Lotto','6D Lotto'].filter(g=>LT[g]&&LT[g].date===date)[0];
+ const xp=ex?`<div class="panel xp"><div class="lg">${img(KEY[ex])}</div><div class="wbox"><div class="tab">WINNING NUMBERS</div><div class="row6" style="gap:6px;justify-content:center">${balls(LT[ex].numbers,ex[0]==='4'?4:6,ex[0]==='4'?84:56)}</div><div class="pill sm">IN EXACT ORDER</div></div></div>`:'';
+ h+=`<div class="dig${ex?'':' two'}">${dg('2d','2D')}${dg('3d','Swertres')}${xp}</div>`;finish(h)}
+function rToday(D){const t=D.today||[],e=D.estimates||{},lot=ORDER.filter(g=>t.includes(g)),ex=['4D Lotto','6D Lotto'].filter(g=>t.includes(g))[0];
+ const [y,m,d]=D.date.split('-').map(Number),dt=new Date(Date.UTC(y,m-1,d)),lab=dt.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase();
+ let h=head()+title('TODAY’S DRAW',lab,760)+`<div class="mid"><div class="sec">DIGIT GAMES</div><div class="cards">`
+ +`<div class="card"><div class="lg">${img('2d')}</div><div><span class="chip">2 PM</span><span class="chip">5 PM</span><span class="chip">9 PM</span></div></div>`
+ +`<div class="card"><div class="lg">${img('3d')}</div><div><span class="chip">2 PM</span><span class="chip">5 PM</span><span class="chip">9 PM</span></div></div>`
+ +(ex?`<div class="card"><div class="lg">${img(KEY[ex])}</div><div><span class="chip">9 PM</span></div></div>`:'')+`</div>`
+ +`<div class="sec">LOTTO GAMES • DRAW 9:00 PM</div><div class="cards">`+lot.map(g=>`<div class="card"><div class="lg">${img(KEY[g])}</div><div><small>JACKPOT ESTIMATE</small><div class="est">${e[g]?'PHP '+money(e[g]):''}</div></div></div>`).join('')+`</div>`
+ +`<div class="cta"><b>GET YOUR TICKETS TODAY!</b><span>Aeroventures Business Center • PCSO Authorized • 18+ Play responsibly</span></div></div>`;finish(h)}
+function rJackpot(D){const t=D.today||[],e=D.estimates||{},g=ORDER.filter(x=>t.includes(x)&&num(e[x])).sort((a,b)=>num(e[b])-num(e[a]))[0]||'Ultra Lotto 6/58';
+ const nat=(tx,cap)=>{CV.font='100px Anton';return Math.min(cap/.86,262/(CV.measureText(tx).width/100+tx.length*.02))},
+ gx=(tx,cap,fill,y,off)=>{const fs=nat(tx,cap),T=(f,dx)=>`<text x="${259+dx}" y="${y+dx*1.2}" text-anchor="middle" font-family="Anton" font-size="${fs}" letter-spacing="${fs*.02}" fill="${f}">${tx}</text>`;return T(SH,off)+T(fill,0)};
+ let h=head()+`<div style="height:14px"></div>`
+ +bn('banner-a',1075,290,arc('IKAW NA BA ANG',537.5,860,98,23,46,Y,SH,'4,5','Montserrat')+arc('SUSUNOD NA',537.5,700,158,15.5,46,Y,SH,'4,5','Montserrat')+arc('MILYONARYO?',537.5,720,218,16.4,46,Y,SH,'4,5','Montserrat'),900)
+ +`<div class="big">${img(KEY[g])}</div>`
+ +bn('banner-b',859,227,arc('PHP '+money(e[g]),429.5,754,123,16.5,69,Y,SH,'6,7')+arc('JACKPOT ESTIMATE',429.5,474,186,10,31,Y,SH,'4,5'),760)
+ +`<div class="tag">Baka ikaw na ang susunod na <b>swertehin!</b></div>`
+ +`<div class="pillbox"><img src="assets/pill.png"><svg viewBox="0 0 409 124">${gx('DRAW TONIGHT',34,'#fff',42,4)}${gx('9:00 PM',58,Y,107,5)}</svg></div>`
+ +`<div class="cta"><b>BUY YOUR TICKET TODAY!</b><span>Aeroventures Business Center • PCSO Authorized • 18+ Play responsibly</span></div>`;finish(h)}
+window.render=render;
+</script></body></html>

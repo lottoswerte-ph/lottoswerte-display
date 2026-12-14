@@ -1,0 +1,48 @@
+name: Post to Facebook
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Which poster (results, today, jackpot)'
+        default: 'today'
+      test:
+        description: 'Hidden test post (only page admins see it): yes or no'
+        default: 'yes'
+  schedule:
+    - cron: '30 23 * * *'
+    - cron: '0 8 * * *'
+    - cron: '5,15,25,35,45,55 14 * * *'
+    - cron: '5,15,25 15 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: fb-poster
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: Post
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ github.event.inputs.test }}" = "no" ]; then python fbpost.py "${{ github.event.inputs.mode }}"; else python fbpost.py "${{ github.event.inputs.mode }}" --test; fi
+          else
+            python fbpost.py auto
+          fi
+      - name: Save posted record
+        run: |
+          git config user.name "lottoswerte-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add fb-posted.json || true
+          git diff --cached --quiet || (git commit -m "Record Facebook post" && git pull --rebase && git push)
