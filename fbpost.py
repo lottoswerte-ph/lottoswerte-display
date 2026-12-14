@@ -74,24 +74,44 @@ def make_poster(mode, D, out):
         pg.screenshot(path=out)
         b.close()
 
-def post_photo(path, message, publish):
-    token, page = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"]
+def _call(url, fields, files=None):
     bd = uuid.uuid4().hex
     parts = []
-    for k, v in (("message", message), ("published", "true" if publish else "false"), ("access_token", token)):
+    for k, v in fields.items():
         parts.append(('--%s\r\nContent-Disposition: form-data; name="%s"\r\n\r\n%s\r\n' % (bd, k, v)).encode("utf-8"))
-    with open(path, "rb") as f: img = f.read()
-    parts.append(('--%s\r\nContent-Disposition: form-data; name="source"; filename="poster.png"\r\nContent-Type: image/png\r\n\r\n' % bd).encode())
-    parts.append(img); parts.append(("\r\n--%s--\r\n" % bd).encode())
-    req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % page, data=b"".join(parts),
-                                 headers={"Content-Type": "multipart/form-data; boundary=" + bd})
+    for k, (fn, data) in (files or {}).items():
+        parts.append(('--%s\r\nContent-Disposition: form-data; name="%s"; filename="%s"\r\nContent-Type: image/png\r\n\r\n' % (bd, k, fn)).encode())
+        parts.append(data); parts.append(b"\r\n")
+    parts.append(("--%s--\r\n" % bd).encode())
+    req = urllib.request.Request(url, data=b"".join(parts), headers={"Content-Type": "multipart/form-data; boundary=" + bd})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read())
+        with urllib.request.urlopen(req, timeout=90) as r: return json.loads(r.read())
     except urllib.error.HTTPError as e:
-        msg = e.read().decode("utf-8", "replace")
-        try: msg = json.loads(msg)["error"]["message"]
-        except Exception: pass
-        raise SystemExit("Facebook refused the post: " + msg)
+        raw = e.read().decode("utf-8", "replace")
+        try:
+            er = json.loads(raw)["error"]
+            raise RuntimeError("code %s subcode %s type %s: %s (trace %s)" % (er.get("code"), er.get("error_subcode"), er.get("type"), er.get("message"), er.get("fbtrace_id")))
+        except (ValueError, KeyError):
+            raise RuntimeError("HTTP %s: %s" % (e.code, raw[:300]))
+
+def post_photo(path, message, publish):
+    import time
+    token, page = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"]
+    with open(path, "rb") as f: img = f.read()
+    base = "https://graph.facebook.com/v21.0/%s/" % page
+    if not publish:
+        return _call(base + "photos", {"message": message, "published": "false", "access_token": token}, {"source": ("poster.png", img)})
+    err = None
+    for i in range(3):                      # way 1: normal one-step post, up to 3 tries
+        try:
+            return _call(base + "photos", {"message": message, "published": "true", "access_token": token}, {"source": ("poster.png", img)})
+        except RuntimeError as e:
+            err = e; print("Try %d failed: %s" % (i + 1, e)); time.sleep(20)
+    try:                                    # way 2: upload hidden, then publish it on the feed
+        up = _call(base + "photos", {"published": "false", "access_token": token}, {"source": ("poster.png", img)})
+        return _call(base + "feed", {"message": message, "attached_media[0]": json.dumps({"media_fbid": up["id"]}), "access_token": token})
+    except RuntimeError as e:
+        raise SystemExit("Facebook refused the post. One-step: %s | Two-step: %s" % (err, e))
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
