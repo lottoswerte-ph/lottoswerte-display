@@ -124,6 +124,10 @@ def main():
     now = now_manila()
     D = load(os.path.join(HERE, "results.json"), None)
     if not D: raise SystemExit("results.json not found")
+    for a in sys.argv:                        # catch-up: python fbpost.py results --date=2026-12-14
+        if a.startswith("--date="):
+            D["date"] = a[7:]
+            D["today"] = [g for g in ORDER + ["4D Lotto", "6D Lotto"] if D.get("latest", {}).get(g, {}).get("date") == D["date"]]
     forced = mode != "auto"
     if mode == "auto":
         mode = pick_mode(now)

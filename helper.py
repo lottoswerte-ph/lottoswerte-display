@@ -152,9 +152,9 @@ def parse_home(html):
             if len(nums) == 6:
                 items.append((game, {"numbers": nums, "prize": m.group(3), "winners": int(m.group(4))}, iso(m.group(1))))
     for lab, game, n in (("4D Lotto", "4D Lotto", 4), ("6D Lotto", "6D Lotto", 6)):
-        m = re.search(re.escape(lab) + r"\s+" + DATE_RE + r"\s+9:00 PM\s+([\d\-]+)\s+First Prize\s+\W{0,3}([\d,]+(?:\.\d+)?)", text)
+        m = re.search(re.escape(lab) + r"\s+" + DATE_RE + r"\s+9:00 PM\s+([\d\-]+)\s+First Prize(?:\s+\W{0,3}([\d,]+(?:\.\d+)?))?", text)
         if m and len(m.group(2).split("-")) == n:
-            items.append((game, {"numbers": m.group(2).split("-"), "prize": m.group(3)}, iso(m.group(1))))
+            items.append((game, {"numbers": m.group(2).split("-"), "prize": m.group(3) or ""}, iso(m.group(1))))
     for lab, pref, prize, n in (("3D Lotto", "Swertres", "4,500", 3), ("2D Lotto", "2D", "4,000", 2)):
         m = re.search(r"(?<![\w/])" + lab + r"\s+" + DATE_RE, text)
         if m:

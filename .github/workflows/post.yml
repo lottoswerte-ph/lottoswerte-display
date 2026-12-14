@@ -8,6 +8,9 @@ on:
       test:
         description: 'Hidden test post (only page admins see it): yes or no'
         default: 'yes'
+      date:
+        description: 'Catch-up only: results date like 2026-12-14. Leave empty normally.'
+        default: ''
   schedule:
     # Today's Draw (8:07, 8:47, 9:23 AM Manila; backups only post if not yet posted)
     - cron: '7,47 0 * * *'
@@ -42,7 +45,8 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ "${{ github.event.inputs.test }}" = "no" ]; then python fbpost.py "${{ github.event.inputs.mode }}"; else python fbpost.py "${{ github.event.inputs.mode }}" --test; fi
+            DATE_ARG=""; if [ -n "${{ github.event.inputs.date }}" ]; then DATE_ARG="--date=${{ github.event.inputs.date }}"; fi
+            if [ "${{ github.event.inputs.test }}" = "no" ]; then python fbpost.py "${{ github.event.inputs.mode }}" $DATE_ARG; else python fbpost.py "${{ github.event.inputs.mode }}" $DATE_ARG --test; fi
           else
             python fbpost.py auto
           fi
