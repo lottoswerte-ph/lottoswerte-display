@@ -42,10 +42,8 @@ def caption(mode, D):
     pretty = datetime.date.fromisoformat(D["date"]).strftime("%B %d, %Y").replace(" 0", " ")
     wd = datetime.date.fromisoformat(D["date"]).strftime("%A").upper()
     if mode == "results":
-        late = [g for g in ("4D Lotto", "6D Lotto") if g in D.get("today", []) and not (D["latest"].get(g) and D["latest"][g].get("date") == D["date"])]
-        note = ("\n\nThe " + late[0] + " result is not on this poster yet. Please check PCSO for it." if late else "")
         return ("📢 LOTTO RESULTS — " + pretty.upper() + "\n\n"
-                "Here are the winning numbers from today's PCSO draws." + note + "\n\n"
+                "Here are the winning numbers from today's PCSO draws.\n\n"
                 "Results are released by PCSO on its official live draw. Always verify with PCSO (www.pcso.gov.ph) before claiming.\n\n"
                 + NOTICE + " No bets taken.\n\n#LottoSwerte #LottoResults #PCSO #Lotto #Swertres #2DLotto")
     t = D.get("today", [])
