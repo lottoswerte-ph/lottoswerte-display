@@ -161,11 +161,11 @@
   },
   "2D 5PM": {
    "numbers": [
-    "31",
-    "12"
+    "26",
+    "03"
    ],
    "prize": "4,000",
-   "date": "2026-12-14"
+   "date": "2026-12-15"
   },
   "2D 9PM": {
    "numbers": [
@@ -263,7 +263,7 @@
  },
  "date": "2026-12-15",
  "label": "TUESDAY, DECEMBER 15, 2026",
- "updated": "15:53:45",
+ "updated": "17:07:47",
  "today": [
   "Ultra Lotto 6/58",
   "Super Lotto 6/49",
@@ -300,6 +300,13 @@
     "1"
    ],
    "prize": "4,500"
+  },
+  "2D 5PM": {
+   "numbers": [
+    "26",
+    "03"
+   ],
+   "prize": "4,000"
   }
  },
  "estimates": {
