@@ -37,7 +37,11 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0a2a7a;font-fam
 .tag{font-size:30px;margin:10px 0}.tag b{color:#fbff00;font-style:italic;font-weight:900;text-shadow:2px 3px 0 #4a0000}
 .pillbox{position:relative;width:430px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}.pillbox img{width:100%;display:block}.pillbox svg{position:absolute;inset:0;width:100%;height:100%}
 .big{height:300px;display:flex;align-items:center}.big img{max-height:300px;max-width:700px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
-</style></head><body>
+.adc{width:1000px;display:flex;gap:14px}.adc .card{padding:18px 12px;gap:6px;color:#0b2f8f}.adc .card b{font-size:34px;font-weight:900;color:#c40000;line-height:1.05}.adc .card span{font-size:22px;font-weight:800}.adc .card .ic{font-size:60px;line-height:1}
+.agent{width:640px;border-radius:26px;border:5px solid #ffd800;box-shadow:0 10px 18px rgba(0,0,0,.55);overflow:hidden}.agent img{width:100%;display:block}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:1000px}.sg .card{flex-direction:row;justify-content:space-between;padding:10px 14px;gap:10px}.sg .card .lg{width:150px;height:78px;flex:none}.sg .card .d{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex:1}.sg .card:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}.sg .chip{font-size:25px;padding:5px 11px}.cta.ad4 b{font-size:40px}.cta.ad4 span{font-size:27px}
+.logoc{width:340px;height:340px;border-radius:50%;box-shadow:0 12px 20px rgba(0,0,0,.55);border:6px solid #fff;object-fit:cover}
+.b18{width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6a5a,#d40f0f 55%,#8a0000);border:10px solid #fff;box-shadow:0 12px 20px rgba(0,0,0,.55),inset 0 6px 10px rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;justify-content:center}.b18 div{font-family:Anton;font-size:150px;line-height:1;color:#fbff00;text-shadow:5px 6px 0 #4a0000}.b18 small{font-size:34px;font-weight:900;letter-spacing:6px;margin-top:-6px}</style></head><body>
 <div id="bg"></div><div id="decor"></div><div id="c"></div>
 <div class="foot"><div><b>FOLLOW LottoSwerte!</b><br>Accurate results after every draw</div><div class="fc"><b>Source: PCSO — www.pcso.gov.ph</b><br>Official results released by PCSO via live draw. For information only.<br>Independent page, not affiliated with PCSO. No bets taken. Play responsibly. 18+</div><img src="assets/badge18.png"></div>
 <script>
@@ -55,11 +59,38 @@ function arc(t,cx,w,mid,sag,cap,fill,sh,so,fam){fam=fam||'Anton';const id='ap'+(
 const bn=(file,W,H,inner,w)=>`<div class="bn" style="width:${w}px;aspect-ratio:${W}/${H}"><img src="assets/${file}.png"><svg viewBox="0 0 ${W} ${H}">${inner}</svg></div>`;
 const dlabel=d=>{const[y,m,dd]=d.split('-').map(Number),t=new Date(Date.UTC(y,m-1,dd)),o={timeZone:'UTC'};return t.toLocaleDateString('en-US',{...o,month:'long',day:'numeric',year:'numeric'}).toUpperCase()+' ('+t.toLocaleDateString('en-US',{...o,weekday:'long'}).toUpperCase()+')'};
 const head=()=>`<div class="head"><div class="hl"><img src="assets/lottoswerte-circle.png"><div class="ht"><b>LOTTO</b><i>BAWAT DRAW,<br>HATID AY BALITA!</i></div></div><div class="ring hp"><img src="assets/trim/pcso.png"></div><div class="hr"><b>Swerte Mo, Abangan Mo!</b><i>Bawat draw, bagong pag-asa!</i></div></div>`;
-const title=(t,rib,w)=>bn('banner-title',884,244,arc(t,443,754,144,22,80,Y,SH,'5,6')+arc(rib,438.5,554,215,11,28,'#0e2a9c','rgba(255,255,255,.4)','1,1'),w||520);
+const title=(t,rib,w,tc,rc,tm)=>bn('banner-title',884,244,arc(t,443,754,tm||144,22,tc||80,Y,SH,'5,6')+arc(rib,438.5,554,216,11,rc||28,'#0e2a9c','rgba(255,255,255,.4)','1,1'),w||520);
 function finish(h){const c=document.getElementById('c');c.innerHTML=h;c.style.minHeight=c.querySelector('.mid')?(1350-92-10)+'px':'';const H=c.scrollHeight,avail=1350-92-10;c.style.transform=H>avail?`scale(${avail/H})`:'';
- Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>{const rs=[...document.querySelectorAll('.hl,.hp,.hr,.bn,.panel,.card,.sec,.cta,.big img,.tag,.pillbox,.foot')].map(e=>e.getBoundingClientRect());let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647,G='linear-gradient(105deg,#fff8c0,#ffd23a 28%,#d98f00 52%,#ffe680 76%,#b87a00)',W='linear-gradient(105deg,#fff,#cfe0ff 50%,#fff)',RD='linear-gradient(105deg,#ff9a90,#e01010 55%,#ff5040)',cols=[RD,G,RD,W,G,RD,G,RD];let o='',n=0;
+ Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>{const rs=[...document.querySelectorAll('.hl,.hp,.hr,.bn,.panel,.card,.sec,.cta,.big img,.tag,.pillbox,.foot,.logoc,.agent,.mid>img')].map(e=>e.getBoundingClientRect());let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647,G='linear-gradient(105deg,#fff8c0,#ffd23a 28%,#d98f00 52%,#ffe680 76%,#b87a00)',W='linear-gradient(105deg,#fff,#cfe0ff 50%,#fff)',RD='linear-gradient(105deg,#ff9a90,#e01010 55%,#ff5040)',cols=[RD,G,RD,W,G,RD,G,RD];let o='',n=0;
  for(let row=0;row<24;row++)for(let col=0;col<14;col++){const w=22+R()*20,x=col*80+R()*60,y=row*52+R()*36,cx=x+w/2,cy=y+w*.275,rad=w*.62+10;if(cy<150||cy>1260)continue;if(rs.some(q=>cx>q.left-rad&&cx<q.right+rad&&cy>q.top-rad&&cy<q.bottom+rad))continue;o+=`<div class="cw" style="left:${x}px;top:${y}px;width:${w}px;height:${w*.55}px;transform:rotate(${R()*360}deg)"><div class="cp" style="background:${cols[n++%cols.length]}"></div></div>`}document.getElementById('decor').innerHTML=o})}
-function render(D,mode){UID=0;return (mode==='today'?rToday:mode==='jackpot'?rJackpot:rResults)(D)}
+
+const adCta=(a,b)=>`<div class="cta"><b>${a}</b><span>${b}</span></div>`;
+function rAd(n){
+ const m=(inner)=>`<div class="mid">${inner}</div>`;
+ const DAYS={'Lotto 6/42':'TUE THU SAT','Mega Lotto 6/45':'MON WED FRI','Super Lotto 6/49':'TUE THU SUN','Grand Lotto 6/55':'MON WED SAT','Ultra Lotto 6/58':'TUE FRI SUN','4D Lotto':'MON WED FRI','6D Lotto':'TUE THU SAT'};
+ const T=[['FOLLOW US!','DAILY LOTTO RESULTS'],['GET YOUR TICKETS','AEROVENTURES BUSINESS CENTER'],['PLAY RESPONSIBLY','18 YEARS OLD AND ABOVE'],['DRAW SCHEDULE','PCSO • EVERY WEEK']];
+ const tc=Math.min(...T.map(x=>fit(x[0],80,754,'Anton')))*.73;   // same title size on every ad
+ const bnr=(i)=>`<div style="height:26px"></div>`+title(T[i][0],T[i][1],900,i===0?80:tc,34,142);
+ let h=head();
+ if(n===1){
+  h+=bnr(0)+m(`<img class="logoc" src="assets/lottoswerte-circle.png">
+   <div class="adc"><div class="card"><div class="ic">📢</div><b>RESULTS</b><span>After every draw</span></div><div class="card"><div class="ic">🗓️</div><b>TODAY’S DRAW</b><span>Every morning</span></div><div class="card"><div class="ic">💰</div><b>JACKPOT</b><span>Daily estimates</span></div></div>`+adCta('FOLLOW LOTTOSWERTE!','Accurate results • Easy to read • Every day'));
+ }
+ if(n===2){
+  h+=bnr(1)+m(`<div class="agent"><img src="assets/ad-agent.png"></div>
+   <div class="adc"><div class="card"><div class="lg" style="height:110px">${img('2d')}</div></div><div class="card"><div class="lg" style="height:110px">${img('3d')}</div></div><div class="card"><div class="lg" style="height:110px">${img('4d')}</div></div><div class="card"><div class="lg" style="height:110px">${img('6d')}</div></div></div>`+adCta('BUY YOUR LOTTO TICKETS HERE','Lotto • 2D • 3D • 4D • 6D • 18+ Play responsibly'));
+ }
+ if(n===3){
+  h+=bnr(2)+m(`<img src="assets/ad-18badge-hd.png" style="width:600px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))">
+   <div class="adc"><div class="card"><div class="ic">🎯</div><b>PLAY FOR FUN</b><span>Lotto is entertainment</span></div><div class="card"><div class="ic">💵</div><b>KNOW YOUR LIMIT</b><span>Play within your budget</span></div><div class="card"><div class="ic">🤝</div><b>BALANCE</b><span>Enjoy it responsibly</span></div></div>`+adCta('PLAY SMART, PLAY SAFE.','For information only. No bets taken.'));
+ }
+ if(n===4){
+  const row=(lg,d)=>`<div class="card"><div class="lg">${img(lg)}</div><div class="d">${d}</div></div>`,chips=s=>s.split(' ').map(x=>`<span class="chip">${x}</span>`).join('');
+  h+=bnr(3)+m(`<div class="sg">${row('2d',chips('2PM 5PM 9PM'))}${row('3d',chips('2PM 5PM 9PM'))}${row('4d',chips(DAYS['4D Lotto']))}${row('6d',chips(DAYS['6D Lotto']))}${row('lotto642',chips(DAYS['Lotto 6/42']))}${row('mega',chips(DAYS['Mega Lotto 6/45']))}${row('super',chips(DAYS['Super Lotto 6/49']))}${row('grand',chips(DAYS['Grand Lotto 6/55']))}${row('ultra',chips(DAYS['Ultra Lotto 6/58']))}</div>`+`<div class="cta ad4"><b>2D AND 3D: 2 PM, 5 PM, 9 PM DAILY</b><span>Lotto, 4D and 6D draw at 9 PM</span></div>`);
+ }
+ finish(h)
+}
+function render(D,mode){UID=0;if(/^ad[1-4]$/.test(mode))return rAd(+mode[2]);return (mode==='today'?rToday:mode==='jackpot'?rJackpot:rResults)(D)}
 function rResults(D){const LT=D.latest,date=D.date,lg=ORDER.filter(g=>LT[g]&&LT[g].date===date),n=lg.length,b=n>2?84:100;
  let h=head()+title('LOTTO RESULTS',dlabel(date))+`<div style="height:8px"></div>`;
  for(const g of lg){const x=LT[g];h+=`<div class="panel g"><div class="top"><div class="lg">${img(KEY[g])}</div><div class="wbox"><div class="tab">WINNING NUMBERS</div><div class="row6">${balls(x.numbers,6,b)}</div><div class="pill sm">IN ANY ORDER</div></div></div><div class="jr"><span class="pill">JACKPOT PRIZE</span><div class="amt">PHP ${money(x.prize)}</div></div></div>`}

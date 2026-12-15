@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Which poster (results, today, jackpot)'
+        description: 'Which poster (results, today, jackpot, ad)'
         default: 'today'
       test:
         description: 'Hidden test post (only page admins see it): yes or no'
@@ -12,13 +12,17 @@ on:
         description: 'Catch-up only: results date like 2026-12-14. Leave empty normally.'
         default: ''
   schedule:
-    # Today's Draw (8:07, 8:47, 9:23 AM Manila; backups only post if not yet posted)
-    - cron: '7,47 0 * * *'
-    - cron: '23 1 * * *'
-    # Jackpot (2:23, 2:53, 3:41 PM Manila)
-    - cron: '23,53 6 * * *'
-    - cron: '41 7 * * *'
-    # Results (9:37 PM to 11:37 PM Manila, every 10 minutes until all results are in)
+    # Today's Draw: 7:47 AM, then backups until 11:23 AM (Manila)
+    - cron: '47 23 * * *'
+    - cron: '23,53 0 * * *'
+    - cron: '23 1,2,3 * * *'
+    # Evergreen ad: 11:43 AM, backups 12:23 PM and 1:23 PM
+    - cron: '43 3 * * *'
+    - cron: '23 4,5 * * *'
+    # Jackpot: 2:11 PM, backups until 5:23 PM
+    - cron: '11,41 6 * * *'
+    - cron: '23 7,8,9 * * *'
+    # Results: every 10 minutes from 9:37 PM to about 11:37 PM
     - cron: '37,47,57 13 * * *'
     - cron: '7,17,27,37,47,57 14 * * *'
     - cron: '7,17,27,37 15 * * *'
@@ -38,8 +42,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright && playwright install --with-deps chromium
+      - name: Decide
+        id: d
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else python fbpost.py auto --check; fi
+      - name: Install
+        if: steps.d.outputs.go == 'yes'
+        run: pip install playwright && playwright install --with-deps chromium
       - name: Post
+        if: steps.d.outputs.go == 'yes'
         env:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -51,6 +62,7 @@ jobs:
             python fbpost.py auto
           fi
       - name: Save posted record
+        if: steps.d.outputs.go == 'yes'
         run: |
           git config user.name "lottoswerte-bot"
           git config user.email "bot@users.noreply.github.com"

@@ -22,12 +22,20 @@ def load(p, d):
 
 def now_manila(): return datetime.datetime.now(ZoneInfo("Asia/Manila"))
 
-def pick_mode(now):
-    h = now.hour
-    if 6 <= h < 10: return "today"
-    if 14 <= h < 19: return "jackpot"
-    if h >= 21: return "results"
+def pick_mode(now, state=None):
+    """Which poster is due now? Late runs still post (each poster posts once per day)."""
+    state = state or {}
+    today = now.date().isoformat(); h = now.hour
+    if 6 <= h < 14 and state.get("today") != today: return "today"
+    if 11 <= h < 14 and ad_due(state, today): return "ad"
+    if 14 <= h < 19 and state.get("jackpot") != today: return "jackpot"
+    if h >= 21 and state.get("results") != today: return "results"
     return None
+
+def ad_due(state, today):
+    if state.get("ad") == today: return False
+    if not state.get("ad"): return True
+    return (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(state["ad"])).days >= 2
 
 def results_ready(D, wait_extra=True):
     """All lotto games + 2D/3D 9 PM must be in. 4D/6D are waited for only until about 11 PM."""
@@ -38,7 +46,15 @@ def results_ready(D, wait_extra=True):
         if not got(g): return False
     return got("2D 9PM") and got("Swertres 9PM")
 
-def caption(mode, D):
+AD_CAPTIONS = {
+ 1: "📢 Follow LottoSwerte for daily lotto results!\n\nFind today's draws, jackpot estimates and the winning numbers right after every draw.\n\n" + NOTICE + "\n\n#LottoSwerte #LottoResults #PCSO #Lotto",
+ 2: "🎟️ Looking for your lotto tickets? Visit Aeroventures Business Center, a PCSO authorized agent.\n\nLotto, 2D, 3D, 4D and 6D. 18+ Play responsibly.\n\n" + NOTICE + "\n\n#LottoSwerte #PCSO #Lotto",
+ 3: "🎯 Lotto is for entertainment. Keep it fun, play within your budget, and remember it is for 18+ only.\n\n" + NOTICE + "\n\n#PlayResponsibly #LottoSwerte #PCSO",
+ 4: "🗓️ Your weekly PCSO draw schedule:\n• 2D & 3D: 2 PM, 5 PM, 9 PM daily\n• 4D: Mon, Wed, Fri at 9 PM\n• 6D: Tue, Thu, Sat at 9 PM\n• Lotto 6/42: Tue, Thu, Sat\n• Mega Lotto 6/45: Mon, Wed, Fri\n• Super Lotto 6/49: Tue, Thu, Sun\n• Grand Lotto 6/55: Mon, Wed, Sat\n• Ultra Lotto 6/58: Tue, Fri, Sun\n\nLotto games draw at 9 PM.\n\n" + NOTICE + "\n\n#LottoSwerte #PCSO #Lotto",
+}
+
+def caption(mode, D, ad=1):
+    if mode == "ad": return AD_CAPTIONS[ad]
     pretty = datetime.date.fromisoformat(D["date"]).strftime("%B %d, %Y").replace(" 0", " ")
     wd = datetime.date.fromisoformat(D["date"]).strftime("%A").upper()
     if mode == "results":
@@ -69,6 +85,8 @@ def make_poster(mode, D, out):
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         pg.goto("file://" + os.path.join(HERE, "poster.html"))
         pg.wait_for_timeout(800)
+        pg.evaluate("Promise.all([document.fonts.load('80px Anton'),document.fonts.load('900 20px Montserrat'),document.fonts.load('italic 800 20px Montserrat')])")
+        pg.wait_for_timeout(500)
         pg.evaluate("([D,m])=>{window.render(D,m)}", [D, mode])
         pg.evaluate("document.fonts.ready")
         pg.wait_for_timeout(1500)
@@ -114,6 +132,11 @@ def post_photo(path, message, publish):
     except RuntimeError as e:
         raise SystemExit("Facebook refused the post. One-step: %s | Two-step: %s" % (err, e))
 
+def _out(k, v):
+    p = os.environ.get("GITHUB_OUTPUT")
+    if p:
+        with open(p, "a") as fh: fh.write("%s=%s\n" % (k, v))
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry" in sys.argv
@@ -127,25 +150,34 @@ def main():
             D["date"] = a[7:]
             D["today"] = [g for g in ORDER + ["4D Lotto", "6D Lotto"] if D.get("latest", {}).get(g, {}).get("date") == D["date"]]
     forced = mode != "auto"
+    state_pre = load(STATE, {})
     if mode == "auto":
-        mode = pick_mode(now)
-        if not mode: print("Not a posting time. Nothing to do."); return
+        mode = pick_mode(now, state_pre)
+        if not mode: print("SKIP: nothing due right now."); _out("go", "no"); return
     state = load(STATE, {})
     today = now.date().isoformat()
     if not forced:
-        if D["date"] != today: print("results.json is not for today yet (%s). Waiting." % D["date"]); return
-        if state.get(mode) == today: print(mode, "already posted today."); return
+        if D["date"] != today: print("SKIP: results.json is not for today yet (%s). Waiting." % D["date"]); _out("go", "no"); return
+        if state.get(mode) == today: print("SKIP:", mode, "already posted today."); _out("go", "no"); return
+        if mode == "ad" and state.get("ad") and (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(state["ad"])).days < 2:
+            print("SKIP: last ad was posted less than 2 days ago."); _out("go", "no"); return
         if mode == "results" and not results_ready(D, wait_extra=(now.hour * 60 + now.minute) < 23 * 60 + 7):
-            print("Results not complete yet. Will retry."); return
+            print("SKIP: results not complete yet. Will retry."); _out("go", "no"); return
+    if "--check" in sys.argv:
+        print("GO:", mode); _out("go", "yes"); return
+    ad = int(state.get("ad_next", 1)) if mode == "ad" else 1
+    for a in sys.argv:
+        if a.startswith("--ad="): ad = int(a[5:])
     out = os.path.join(HERE, "poster-%s.png" % mode)
-    make_poster(mode, D, out)
-    msg = caption(mode, D)
+    make_poster("ad%d" % ad if mode == "ad" else mode, D, out)
+    msg = caption(mode, D, ad)
     if dry:
         print("DRY RUN. Picture saved:", out); print(msg); return
     res = post_photo(out, msg, publish=not test)
     print("Posted OK:", mode, "(hidden test)" if test else "(public)", "id", res.get("post_id") or res.get("id"))
     if not forced and not test:
         state[mode] = today
+        if mode == "ad": state["ad_next"] = ad % 4 + 1
         with open(STATE, "w") as f: json.dump(state, f, indent=1)
 
 if __name__ == "__main__": main()
