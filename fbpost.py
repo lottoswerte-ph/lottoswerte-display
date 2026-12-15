@@ -23,13 +23,13 @@ def load(p, d):
 def now_manila(): return datetime.datetime.now(ZoneInfo("Asia/Manila"))
 
 def pick_mode(now, state=None):
-    """Which poster is due now? Late runs still post (each poster posts once per day)."""
+    """Which poster is due now? Windows (Manila): Today 7:30-10:00, Ad 11:00-14:00, Jackpot 14:00-17:00, Results 21:00-23:00."""
     state = state or {}
-    today = now.date().isoformat(); h = now.hour
-    if 6 <= h < 14 and state.get("today") != today: return "today"
-    if 11 <= h < 14 and ad_due(state, today): return "ad"
-    if 14 <= h < 19 and state.get("jackpot") != today: return "jackpot"
-    if h >= 21 and state.get("results") != today: return "results"
+    today = now.date().isoformat(); t = now.hour * 60 + now.minute
+    if 7 * 60 + 30 <= t < 10 * 60 and state.get("today") != today: return "today"
+    if 11 * 60 <= t < 14 * 60 and ad_due(state, today): return "ad"
+    if 14 * 60 <= t < 17 * 60 and state.get("jackpot") != today: return "jackpot"
+    if 21 * 60 <= t < 23 * 60 and state.get("results") != today: return "results"
     return None
 
 def ad_due(state, today):
@@ -161,7 +161,7 @@ def main():
         if state.get(mode) == today: print("SKIP:", mode, "already posted today."); _out("go", "no"); return
         if mode == "ad" and state.get("ad") and (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(state["ad"])).days < 2:
             print("SKIP: last ad was posted less than 2 days ago."); _out("go", "no"); return
-        if mode == "results" and not results_ready(D, wait_extra=(now.hour * 60 + now.minute) < 23 * 60 + 7):
+        if mode == "results" and not results_ready(D, wait_extra=(now.hour * 60 + now.minute) < 22 * 60 + 37):
             print("SKIP: results not complete yet. Will retry."); _out("go", "no"); return
     if "--check" in sys.argv:
         print("GO:", mode); _out("go", "yes"); return
