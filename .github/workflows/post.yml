@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Which poster (results, today, jackpot, ad)'
+        description: 'Which poster (results, today, jackpot, ad). Use auto for the timer service.'
         default: 'today'
       test:
         description: 'Hidden test post (only page admins see it): yes or no'
@@ -45,7 +45,7 @@ jobs:
       - name: Decide
         id: d
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else python fbpost.py auto --check; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.mode }}" != "auto" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else python fbpost.py auto --check; fi
       - name: Install
         if: steps.d.outputs.go == 'yes'
         run: pip install playwright && playwright install --with-deps chromium
@@ -55,7 +55,7 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.mode }}" != "auto" ]; then
             DATE_ARG=""; if [ -n "${{ github.event.inputs.date }}" ]; then DATE_ARG="--date=${{ github.event.inputs.date }}"; fi
             if [ "${{ github.event.inputs.test }}" = "no" ]; then python fbpost.py "${{ github.event.inputs.mode }}" $DATE_ARG; else python fbpost.py "${{ github.event.inputs.mode }}" $DATE_ARG --test; fi
           else
