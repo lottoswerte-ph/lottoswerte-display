@@ -113,6 +113,22 @@ def _call(url, fields, files=None):
         except (ValueError, KeyError):
             raise RuntimeError("HTTP %s: %s" % (e.code, raw[:300]))
 
+def recently_posted(message):
+    """True if the page already shows a post that starts with the same first line in the last 20 hours."""
+    try:
+        q = urllib.parse.urlencode({"fields": "message,created_time", "limit": "20", "access_token": os.environ["FB_PAGE_TOKEN"]})
+        with urllib.request.urlopen("https://graph.facebook.com/v21.0/%s/posts?%s" % (os.environ["FB_PAGE_ID"], q), timeout=30) as r:
+            posts = json.loads(r.read()).get("data", [])
+        first = message.split("\n")[0].strip()
+        now = datetime.datetime.now(datetime.timezone.utc)
+        for p in posts:
+            m = (p.get("message") or "").split("\n")[0].strip()
+            t = datetime.datetime.strptime(p["created_time"], "%Y-%m-%dT%H:%M:%S%z")
+            if m == first and (now - t).total_seconds() < 20 * 3600: return True
+    except Exception as e:
+        print("Could not check recent posts (continuing):", e)
+    return False
+
 def post_photo(path, message, publish):
     import time
     token, page = os.environ["FB_PAGE_TOKEN"], os.environ["FB_PAGE_ID"]
@@ -173,6 +189,12 @@ def main():
     msg = caption(mode, D, ad)
     if dry:
         print("DRY RUN. Picture saved:", out); print(msg); return
+    if not forced and not test and recently_posted(msg):
+        print("SKIP: this post is already on the page.")
+        state[mode] = today
+        if mode == "ad": state["ad_next"] = ad % 4 + 1
+        with open(STATE, "w") as fh: json.dump(state, fh, indent=1)
+        return
     res = post_photo(out, msg, publish=not test)
     print("Posted OK:", mode, "(hidden test)" if test else "(public)", "id", res.get("post_id") or res.get("id"))
     if not forced and not test:
