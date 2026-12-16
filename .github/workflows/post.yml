@@ -29,7 +29,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: fb-poster
+  group: fb-poster-2
   cancel-in-progress: false
 jobs:
   post:
