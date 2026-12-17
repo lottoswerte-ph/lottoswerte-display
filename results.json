@@ -185,6 +185,7 @@
     "02"
    ],
    "prize": "50,485,537.55",
+   "winners": 0,
    "date": "2026-12-16"
   },
   "Lotto 6/42": {
@@ -222,6 +223,7 @@
     "24"
    ],
    "prize": "34,271,482.26",
+   "winners": 0,
    "date": "2026-12-16"
   },
   "4D Lotto": {
@@ -236,12 +238,12 @@
   },
   "Swertres 3PM": {
    "numbers": [
+    "4",
     "8",
-    "9",
-    "0"
+    "1"
    ],
    "prize": "4,500",
-   "date": "2026-12-16"
+   "date": "2026-12-17"
   },
   "Swertres 7PM": {
    "numbers": [
@@ -261,7 +263,7 @@
  },
  "date": "2026-12-17",
  "label": "THURSDAY, DECEMBER 17, 2026",
- "updated": "15:46:49",
+ "updated": "15:57:54",
  "today": [
   "Super Lotto 6/49",
   "Lotto 6/42",
@@ -289,6 +291,14 @@
     "10"
    ],
    "prize": "4,000"
+  },
+  "Swertres 3PM": {
+   "numbers": [
+    "4",
+    "8",
+    "1"
+   ],
+   "prize": "4,500"
   }
  },
  "estimates": {
