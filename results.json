@@ -108,6 +108,7 @@
     "52"
    ],
    "prize": "500,000,000.00",
+   "winners": 0,
    "date": "2026-12-25"
   },
   "Super Lotto 6/49": {
@@ -222,6 +223,7 @@
     "06"
    ],
    "prize": "52,246,901.52",
+   "winners": 0,
    "date": "2026-12-25"
   },
   "4D Lotto": {
@@ -261,7 +263,7 @@
  },
  "date": "2026-12-26",
  "label": "SATURDAY, DECEMBER 26, 2026",
- "updated": "17:38:58",
+ "updated": "18:16:27",
  "today": [
   "Grand Lotto 6/55",
   "Lotto 6/42",
