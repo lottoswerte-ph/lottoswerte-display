@@ -128,12 +128,12 @@
   },
   "Swertres 2PM": {
    "numbers": [
-    "1",
-    "9",
-    "0"
+    "3",
+    "6",
+    "8"
    ],
    "prize": "4,500",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   },
   "Swertres 5PM": {
    "numbers": [
@@ -155,11 +155,11 @@
   },
   "2D 2PM": {
    "numbers": [
-    "11",
-    "01"
+    "26",
+    "21"
    ],
    "prize": "4,000",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   },
   "2D 5PM": {
    "numbers": [
@@ -265,7 +265,7 @@
  },
  "date": "2026-12-27",
  "label": "SUNDAY, DECEMBER 27, 2026",
- "updated": "11:07:01",
+ "updated": "14:51:23",
  "today": [
   "Ultra Lotto 6/58",
   "Super Lotto 6/49"
@@ -277,7 +277,23 @@
    "Mega Lotto 6/45"
   ]
  },
- "results": {},
+ "results": {
+  "Swertres 2PM": {
+   "numbers": [
+    "3",
+    "6",
+    "8"
+   ],
+   "prize": "4,500"
+  },
+  "2D 2PM": {
+   "numbers": [
+    "26",
+    "21"
+   ],
+   "prize": "4,000"
+  }
+ },
  "estimates": {
   "Ultra Lotto 6/58": "500,000,000.00",
   "Super Lotto 6/49": "27,550,670.29",
