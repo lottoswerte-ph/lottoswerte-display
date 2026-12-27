@@ -240,12 +240,12 @@
   },
   "Swertres 3PM": {
    "numbers": [
-    "7",
-    "7",
-    "2"
+    "4",
+    "3",
+    "6"
    ],
    "prize": "4,500",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   },
   "Swertres 7PM": {
    "numbers": [
@@ -265,7 +265,7 @@
  },
  "date": "2026-12-27",
  "label": "SUNDAY, DECEMBER 27, 2026",
- "updated": "14:51:23",
+ "updated": "15:39:56",
  "today": [
   "Ultra Lotto 6/58",
   "Super Lotto 6/49"
@@ -292,6 +292,14 @@
     "21"
    ],
    "prize": "4,000"
+  },
+  "Swertres 3PM": {
+   "numbers": [
+    "4",
+    "3",
+    "6"
+   ],
+   "prize": "4,500"
   }
  },
  "estimates": {
