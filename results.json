@@ -187,6 +187,7 @@
     "37"
    ],
    "prize": "69,892,344.41",
+   "winners": 0,
    "date": "2026-12-26"
   },
   "Lotto 6/42": {
@@ -199,6 +200,7 @@
     "16"
    ],
    "prize": "11,187,251.39",
+   "winners": 0,
    "date": "2026-12-26"
   },
   "6D Lotto": {
@@ -263,7 +265,7 @@
  },
  "date": "2026-12-27",
  "label": "SUNDAY, DECEMBER 27, 2026",
- "updated": "06:45:02",
+ "updated": "11:07:01",
  "today": [
   "Ultra Lotto 6/58",
   "Super Lotto 6/49"
