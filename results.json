@@ -149,12 +149,12 @@
   },
   "Swertres 5PM": {
    "numbers": [
-    "1",
-    "2",
-    "7"
+    "3",
+    "0",
+    "8"
    ],
    "prize": "4,500",
-   "date": "2026-12-29"
+   "date": "2026-12-30"
   },
   "Swertres 9PM": {
    "numbers": [
@@ -175,11 +175,11 @@
   },
   "2D 5PM": {
    "numbers": [
-    "07",
-    "09"
+    "15",
+    "29"
    ],
    "prize": "4,000",
-   "date": "2026-12-29"
+   "date": "2026-12-30"
   },
   "2D 9PM": {
    "numbers": [
@@ -277,7 +277,7 @@
  },
  "date": "2026-12-30",
  "label": "WEDNESDAY, DECEMBER 30, 2026",
- "updated": "16:06:37",
+ "updated": "17:50:58",
  "today": [
   "Grand Lotto 6/55",
   "Mega Lotto 6/45",
@@ -313,6 +313,21 @@
     "5"
    ],
    "prize": "4,500"
+  },
+  "Swertres 5PM": {
+   "numbers": [
+    "3",
+    "0",
+    "8"
+   ],
+   "prize": "4,500"
+  },
+  "2D 5PM": {
+   "numbers": [
+    "15",
+    "29"
+   ],
+   "prize": "4,000"
   }
  },
  "estimates": {
